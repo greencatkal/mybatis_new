@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kal.model.Student">
+    <select id="selectAll" resultType="com.kal.model.Student">
+        select * from student
+    </select>
+    <insert id="insert">
+        insert into student values(null,'赵六',25,'男');
+    </insert>
+    <insert id="insertObject" parameterType="com.kal.model.Student">
+        insert into student values(null,#{name},#{age},#{gender});
+    </insert>
+</mapper>

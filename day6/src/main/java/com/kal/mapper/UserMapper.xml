@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kal.mapper.UserMapper">
+    <resultMap id="userQuery" type="com.kal.model.User" autoMapping="true">
+        <id property="uid" column="uid"></id>
+        <collection property="roles" ofType="com.kal.model.Role" autoMapping="true">
+            <id property="rid" column="rid"></id>
+            <collection property="permissions" ofType="com.kal.model.Permission" autoMapping="true"></collection>
+        </collection>
+    </resultMap>
+    <select id="findUserByNameAndPwd" parameterType="com.kal.model.User" resultMap="userQuery">
+        SELECT u.*, r.*, p.*
+        FROM users u,
+             role r,
+             permission p,
+             users_role ur,
+             role_permission rp
+        WHERE u.uid = ur.uid
+          and ur.rid = r.rid
+          and rp.pid = p.pid
+          and rp.rid = r.rid
+          and u.uname=#{uname}
+          and u.pwd=#{pwd}
+    </select>
+    <update id="updateLastLoginTime" parameterType="int">
+        update users set users.lasttime=now()
+                     where uid=#{uid}
+    </update>
+</mapper>

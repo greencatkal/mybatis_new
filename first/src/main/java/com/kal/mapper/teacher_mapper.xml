@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kal.mapper.teacher_mapper">
+    <insert id="insertAll">
+        REPLACE INTO teacher (id, name, addr, age, job, sal) VALUES
+        (1, '张三', '江苏省南京市', 35, '区域总监', 20000),
+        (2, '李四', '江苏省苏州市', 32, '销售经理', 15000),
+        (3, '王五', '四川省成都市', 26, '销售员', 8000),
+        (4, '赵六', '吉林省长春市', 27, '财务', 10000),
+        (5, '刘七', '吉林省吉林市', 24, '销售员', 6000),
+        (6, '吴八', '陕西省西安市', 31, '销售员', 7000);
+    </insert>
+    <select id="selectJiangSu2" resultType="com.kal.model.Teacher">
+        select * from teacher where addr like '江苏省%'
+    </select>
+    <select id="avgJiLinSal2" resultType="double">
+        select avg(sal) from teacher where addr like '吉林省%'
+    </select>
+    <update id="rise_30_2">
+        update teacher set job = '销售经理' where age > 30 and job = '销售员'
+    </update>
+    <delete id="delete_35_2">
+        delete from teacher where age > 35
+    </delete>
+</mapper>
